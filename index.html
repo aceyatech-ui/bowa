@@ -200,13 +200,29 @@
         <p class="eyebrow">HAVE A PROJECT IN MIND?</p>
         <h2>Let's make something<br><em>worth watching.</em></h2>
         <p>Based in Abuja, Nigeria. Available for projects with brands near and far.</p>
-        <div class="contact-actions"><a class="button button-light" href="mailto:blessingowa.ugc@gmail.com?subject=UGC%20Collaboration%20Enquiry">Email Blessing ↗</a><a class="button button-whatsapp" href="https://wa.me/2349066897778?text=Hi%20Blessing%2C%20I%27d%20love%20to%20discuss%20a%20UGC%20collaboration." target="_blank" rel="noreferrer">Chat on WhatsApp ↗</a></div>
-        <div class="contact-details"><a href="mailto:blessingowa.ugc@gmail.com">blessingowa.ugc@gmail.com</a><a href="https://www.tiktok.com/@blessing_owa" target="_blank" rel="noreferrer">TikTok @blessing_owa ↗</a><a href="https://linktr.ee/Blessingowa" target="_blank" rel="noreferrer">Linktree ↗</a></div>
+        <div class="contact-actions"><a class="button button-light" href="#enquiry-form">Send an enquiry ↗</a><a class="button button-whatsapp" href="https://wa.me/2349066897778?text=Hi%20Blessing%2C%20I%27d%20love%20to%20discuss%20a%20UGC%20collaboration." target="_blank" rel="noreferrer">Chat on WhatsApp ↗</a></div>
+        <div class="contact-details"><a href="#enquiry-form">Send a project enquiry ↗</a><a href="https://www.tiktok.com/@blessing_owa" target="_blank" rel="noreferrer">TikTok @blessing_owa ↗</a><a href="https://linktr.ee/Blessingowa" target="_blank" rel="noreferrer">Linktree ↗</a></div>
       </div>
 
-      <div class="enquiry-panel">
-        <div><p class="eyebrow">LET’S TALK</p><h3>Have a project in mind?</h3><p>No forms or questionnaires. Send Blessing an email directly and include whatever details you’d like.</p></div>
-        <div class="email-direct"><a class="button button-dark" href="mailto:blessingowa.ugc@gmail.com">Email Blessing <span>↗</span></a><p>blessingowa.ugc@gmail.com</p></div>
+      <div class="enquiry-panel" id="enquiry-form">
+        <div><p class="eyebrow">LET’S TALK</p><h3>Tell me about your project.</h3><p>Share a few details about what you have in mind. Your enquiry will be sent to Blessing's inbox.</p></div>
+        <form id="project-enquiry-form" action="https://formsubmit.co/ajax/blessingowa.ugc@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New UGC project enquiry from Blessing's portfolio">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_replyto" id="enquiry-replyto" value="">
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+          <div class="form-row">
+            <label>Your name <input type="text" name="name" autocomplete="name" placeholder="Your full name" required></label>
+            <label>Your email <input type="email" name="email" id="enquiry-email" autocomplete="email" placeholder="you@example.com" required></label>
+          </div>
+          <div class="form-row">
+            <label>Phone number <small>(optional)</small><input type="tel" name="phone" autocomplete="tel" placeholder="+234"></label>
+            <label>What do you need? <select name="content_type" required><option value="" disabled selected>Select a content type</option><option>Real estate</option><option>Hospitality</option><option>Beauty & skincare</option><option>Fashion</option><option>Food & beverage</option><option>Product review or demo</option><option>Other</option></select></label>
+          </div>
+          <label>Tell me about your project <textarea name="project_details" rows="4" maxlength="2000" placeholder="What are you promoting, what do you need created, and what is your timeline?" required></textarea></label>
+          <button class="button button-dark" type="submit">Send enquiry <span>↗</span></button>
+          <p class="form-status" id="enquiry-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
   </main>
