@@ -45,3 +45,38 @@ document.querySelectorAll('.tiktok-embed-slot[data-tiktok-url]').forEach(async s
     slot.classList.add('embed-fallback');
   }
 });
+
+const enquiryForm=document.querySelector('#project-enquiry-form');
+if(enquiryForm){
+  const status=enquiryForm.querySelector('#enquiry-status');
+  const submitButton=enquiryForm.querySelector('button[type="submit"]');
+  const emailField=enquiryForm.querySelector('#enquiry-email');
+  const replyToField=enquiryForm.querySelector('#enquiry-replyto');
+  enquiryForm.addEventListener('submit',async event=>{
+    event.preventDefault();
+    if(!enquiryForm.reportValidity())return;
+    if(replyToField&&emailField)replyToField.value=emailField.value.trim();
+    const originalLabel=submitButton.textContent;
+    submitButton.disabled=true;
+    submitButton.textContent='Sending…';
+    if(status)status.textContent='Sending your enquiry…';
+    try{
+      const response=await fetch(enquiryForm.action,{
+        method:'POST',
+        body:new FormData(enquiryForm),
+        headers:{'Accept':'application/json'}
+      });
+      const result=await response.json();
+      if(!response.ok||result.success===false||result.success==='false'||result.error){
+        throw new Error(result.message||result.error||'Your enquiry could not be sent. Please try again.');
+      }
+      enquiryForm.reset();
+      if(status)status.textContent='Thank you! Your enquiry has been submitted. Blessing will be in touch.';
+    }catch(error){
+      if(status)status.textContent='Sorry, the enquiry could not be sent right now. Please try again or use WhatsApp.';
+    }finally{
+      submitButton.disabled=false;
+      submitButton.textContent=originalLabel;
+    }
+  });
+}
