@@ -9,9 +9,6 @@ if(brandTrack){[...brandTrack.children].forEach(item=>{const copy=item.cloneNode
 const stack=document.querySelector('.stack-stage');
 stack?.addEventListener('click',event=>{const card=event.target.closest('.stack-card');if(!card)return;stack.appendChild(stack.firstElementChild);const cards=[...stack.children];cards.forEach((item,index)=>{item.style.zIndex=String(cards.length-index);item.setAttribute('aria-label',index===0?'Show next skincare image':'Skincare image '+(index+1))})});
 
-const enquiryForm=document.querySelector('#enquiry-form');
-enquiryForm?.addEventListener('submit',event=>{event.preventDefault();const data=new FormData(enquiryForm);const subject=encodeURIComponent('UGC collaboration enquiry: '+data.get('brand'));const body=encodeURIComponent('Hello Blessing,\n\nI would like to discuss a project with you.\n\nName: '+data.get('name')+'\nBrand: '+data.get('brand')+'\nEmail: '+data.get('email')+'\nProject: '+data.get('project')+'\n\nProject details:\n'+(data.get('details')||'Not provided')+'\n\nThank you.');window.location.href='mailto:blessingowa.ugc@gmail.com?subject='+subject+'&body='+body;});
-
 // Load TikTok's official oEmbed player for each supplied video URL.
 // If TikTok blocks the request or a post is unavailable, keep its direct link usable.
 document.querySelectorAll('.tiktok-embed-slot[data-tiktok-url]').forEach(async slot=>{
