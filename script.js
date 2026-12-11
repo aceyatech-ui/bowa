@@ -61,19 +61,23 @@ if(enquiryForm){
     submitButton.textContent='Sending…';
     if(status)status.textContent='Sending your enquiry…';
     try{
+      const formData=Object.fromEntries(new FormData(enquiryForm).entries());
       const response=await fetch(enquiryForm.action,{
         method:'POST',
-        body:new FormData(enquiryForm),
-        headers:{'Accept':'application/json'}
+        headers:{
+          'Accept':'application/json',
+          'Content-Type':'application/json'
+        },
+        body:JSON.stringify(formData)
       });
       const result=await response.json();
       if(!response.ok||result.success===false||result.success==='false'||result.error){
-        throw new Error(result.message||result.error||'Your enquiry could not be sent. Please try again.');
+        throw new Error(result.message||result.error||'The form service rejected the submission. Please try again.');
       }
       enquiryForm.reset();
       if(status)status.textContent='Thank you! Your enquiry has been submitted. Blessing will be in touch.';
     }catch(error){
-      if(status)status.textContent='Sorry, the enquiry could not be sent right now. Please try again or use WhatsApp.';
+      if(status)status.textContent=error.message||'Sorry, the enquiry could not be sent right now. Please try again or use WhatsApp.';
     }finally{
       submitButton.disabled=false;
       submitButton.textContent=originalLabel;
