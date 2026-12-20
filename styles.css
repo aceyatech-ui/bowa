@@ -84,3 +84,26 @@
 .detail-hero>.eyebrow{letter-spacing:1.6px}
 .social-gallery-card>span{font-size:10px;letter-spacing:1.4px}
 @media(max-width:760px){.service-grid{grid-template-columns:1fr}.service-card{min-height:230px}.folder-card{min-height:300px}.detail-card-grid.folder-grid{gap:22px}}
+
+
+/* Social media results and analytics showcase */
+.social-results-section{padding-block:90px}
+.social-results-heading{align-items:end;margin-bottom:52px}
+.social-results-heading>div{max-width:560px}
+.social-results-heading h2{font-family:"Playfair Display",serif;font-weight:500;letter-spacing:-1.2px;line-height:1.08;font-size:clamp(38px,5vw,58px);margin:12px 0 0}
+.social-results-heading h2 em{color:#9d7899;font-weight:500}
+.social-results-heading>p{max-width:480px;color:var(--muted);font-size:14px;line-height:1.9}
+.social-results-case{padding:34px 0 42px;border-top:1px solid var(--line)}
+.social-results-copy{max-width:760px;margin-bottom:26px}
+.social-results-label{font-size:10px;letter-spacing:1.6px;font-weight:700;color:#9a7a96}
+.social-results-copy h3{font-family:"Playfair Display",serif;font-weight:500;font-size:clamp(27px,3vw,36px);line-height:1.15;margin:12px 0}
+.social-results-copy p{max-width:780px;color:var(--muted);font-size:13px;line-height:1.9;margin:0}
+.social-results-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.social-results-pair figure{margin:0;min-width:0;background:#fff;border:1px solid var(--line);box-shadow:4px 4px 0 #e9dfea}
+.social-results-pair img{display:block;width:100%;height:auto;object-fit:contain;background:#f7f5f7}
+.social-results-pair figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;font-size:12px}
+.social-results-pair figcaption strong{font-weight:700}
+.social-results-pair figcaption span{color:var(--muted);font-size:11px;text-align:right}
+.social-results-note{margin:24px 0 0;color:var(--muted);font-size:11px;line-height:1.8}
+@media(max-width:760px){.social-results-section{padding-block:65px}.social-results-heading{display:block;margin-bottom:34px}.social-results-heading>p{margin-top:18px}.social-results-case{padding-block:28px 34px}.social-results-pair{gap:14px}}
+@media(max-width:540px){.social-results-pair{grid-template-columns:1fr;gap:18px}.social-results-pair figcaption{align-items:flex-start;flex-direction:column;gap:4px}.social-results-pair figcaption span{text-align:left}}
